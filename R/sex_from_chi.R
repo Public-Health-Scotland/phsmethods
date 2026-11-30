@@ -11,11 +11,11 @@
 #' The ninth digit of a CHI number identifies a patient's sex: odd for men,
 #' even for women.
 #'
-#' The default behaviour for `sex_from_chi` is to first check the CHI number is
-#' valid using `check_chi` and then to return 1 for male and 2 for female.
+#' The default behaviour for `sex_from_chi()` is to first check the CHI number
+#' is valid using [chi_check()] and then to return 1 for male and 2 for female.
 #'
 #' There are options to return custom values e.g. `'M'` and `'F'` or to return
-#' a factor which will have labels `'Male'` and `'Female')`
+#' a factor which will have labels `'Male'` and `'Female'`.
 #'
 #' @inheritParams dob_from_chi
 #' @inheritParams chi_check
