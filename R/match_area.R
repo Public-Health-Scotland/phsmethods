@@ -53,7 +53,7 @@
 #' @export
 match_area <- function(x) {
   lifecycle::deprecate_soft(
-    when = "0.2.1",
+    when = "1.3.0",
     what = "match_area()",
     details = "The underlying area lookup data is out of date and will not be updated. Using this function is not recommended."
   )
