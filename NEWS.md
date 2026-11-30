@@ -1,6 +1,7 @@
 # phsmethods (development version)
 
-- phsmethods now requires R 4.1 or later, allowing use of the native pipe (`|>`) and removing the dependency on `{magrittr}`. Documentation and examples have been updated accordingly.
+- phsmethods now requires R 4.4 or later and uses the native pipe (`|>`), removing the dependency on {magrittr} (#181).
+
 
 # phsmethods 1.2.0 (2026-07-31)
 
