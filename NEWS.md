@@ -1,5 +1,8 @@
 # phsmethods (development version)
 
+- `chi_pad()` now validates CHI numbers by default after padding, replacing invalid CHI numbers with `NA` and issuing a warning. You can retain the previous behaviour by setting `chi_check = FALSE` (#191).
+
+
 # phsmethods 1.2.0 (2026-07-31)
 
 - `chi_check()` now supports both Mod-11 and Mod-10 (Luhn) check digits, 
