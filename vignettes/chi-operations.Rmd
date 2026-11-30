@@ -134,7 +134,7 @@ By default, `chi_check()` will output as `"Valid CHI"` if CHI numbers pass eithe
 If a dataset contains data where it is possible for patients to have been assigned a CHI number which passes Mod-10 (i.e. patient was first registered after the Mod-10 implementation and had an affected date of birth), then a small error rate may occur when applying the CHI check function with default settings. While this error rate is very small, one approach to reduce this error rate is to apply the CHI check conditionally. For example, a Mod-10/Mod-11 check can be applied only to CHI numbers that have dates of birth starting on 1<sup>st</sup> January and the Mod-11 check can be used otherwise. If you want to apply a check following that logic, `if_else()` or `case_when()` can be used.
 
 ```{r}
-fixed_data %>%
+fixed_data |>
   mutate(
     chi_valid = if_else(
       stringr::str_detect(chi, "^0101"),
