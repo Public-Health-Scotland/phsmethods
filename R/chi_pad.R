@@ -29,7 +29,7 @@
 #' @export
 chi_pad <- function(
   chi_number,
-  chi_check = FALSE,
+  chi_check = TRUE,
   check_mod11 = TRUE,
   check_mod10 = TRUE
 ) {
