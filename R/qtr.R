@@ -95,7 +95,9 @@ format_quarter_internal <- function(
     }
   }
 
-  paste(labels[quarter_num], year)
+  out <- paste(labels[quarter_num], year, recycle0 = TRUE)
+  out[is.na(quarter_num)] <- NA_character_
+  out
 }
 
 #' @export
