@@ -1,12 +1,10 @@
-#' @title Translate geography codes into area names
+#' @title `r lifecycle::badge("soft-deprecated")` Translate geography codes into area names
 #'
-#' `r lifecycle::badge("soft-deprecated")`
+#' @description `match_area()` is soft-deprecated because the underlying
+#' area lookup data is out of date and will not be updated.
 #'
-#' @description `match_area()` is soft-deprecated because the underlying area lookup data is
-#' out of date and will not be updated.
-#' `match_area` takes a geography code or vector of geography
-#' codes. It matches the input to the corresponding value in the
-#' [area_lookup()] dataset and returns the corresponding area name.
+#' The function matches geography codes to their corresponding area names
+#' using the [area_lookup()] dataset.
 #'
 #' @details `match_area` relies predominantly on the standard 9 digit
 #' geography codes. The only exceptions are:
@@ -17,8 +15,9 @@
 #' \item RA2704: Unknown Residency
 #' }
 #'
-#' `match_area` caters for both current and previous versions of geography
-#' codes (e.g 2014 and 2019 Health Boards).
+#' The underlying lookup includes historical versions of geography codes
+#' (e.g. 2014 and 2019 Health Boards) but may not reflect subsequent
+#' boundary or coding changes.
 #'
 #' It can account for geography codes pertaining to Health Boards, Council
 #' Areas, Health and Social Care Partnerships, Intermediate Zones, Data Zones
