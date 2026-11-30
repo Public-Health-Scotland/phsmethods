@@ -17,16 +17,14 @@
 #' There are options to return custom values e.g. `'M'` and `'F'` or to return
 #' a factor which will have labels `'Male'` and `'Female')`
 #'
+#' @inheritParams dob_from_chi
 #' @inheritParams chi_check
 #'
 #' @param male_value,female_value optionally supply custom values for Male and
-#' Female. Note that that these must be of the same class.
+#' Female. Note that these must be of the same class.
 #' @param as_factor logical, optionally return as a factor with labels `'Male'`
 #' and `'Female'`. Note that this will override any custom values supplied with
 #' `male_value` or `female_value`.
-#' @param chi_check logical, optionally skip checking the CHI for validity which
-#' will be faster but should only be used if you have previously checked the
-#' CHI(s).
 #'
 #' @return a vector with the same class as `male_value` and `female_value`,
 #' (integer by default) unless `as_factor` is `TRUE` in which case a factor will
