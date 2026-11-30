@@ -69,7 +69,7 @@ chi_pad <- function(
 
     if (n_invalid > 0) {
       cli::cli_alert_warning(
-        "{format(n_invalid, big.mark = ',')} {cli::qty(n_invalid)} CHI number{?s} {?is/are} invalid after padding and will be set to {.val NA}."
+        "{format(n_invalid, big.mark = ',')} {cli::qty(n_invalid)}CHI number{?s} {?is/are} invalid after padding and will be set to {.val NA}."
       )
     }
   }
