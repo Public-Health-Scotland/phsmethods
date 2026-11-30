@@ -1,8 +1,8 @@
 #' @title Add a leading zero to nine-digit CHI numbers
 #'
-#' @description `chi_pad` takes a nine-digit CHI number with
-#' `character` class and prefixes it with a zero. Any values provided
-#' which are not a string comprised of nine numeric digits remain unchanged.
+#' @description `chi_pad()` prefixes nine-digit CHI numbers with a leading
+#' zero. By default, all CHI numbers are then validated using [chi_check()],
+#' with any invalid values replaced with `NA`.
 #'
 #' @details The Community Health Index (CHI) is a register of all patients in
 #' NHS Scotland. A CHI number is a unique, ten-digit identifier assigned to
@@ -16,16 +16,30 @@
 #' While a CHI number is made up exclusively of numeric digits, it cannot be
 #' stored with `numeric` class in R. This is because leading zeros in
 #' numeric values are silently dropped, a practice not exclusive to R. For this
-#' reason, `chi_pad` accepts input values of `character` class
+#' reason, `chi_pad()` accepts input values of `character` class
 #' only, and returns values of the same class.
 #'
-#' @inheritParams chi_check
-#' @inheritParams dob_from_chi
+#' If validation is enabled, a warning message is displayed indicating the
+#' number of invalid values replaced with `NA`, excluding existing missing
+#' values.
 #'
-#' @return The original character vector with CHI numbers padded if applicable.
+#' @inheritParams chi_check
+#' @param chi_check logical, whether to validate CHI numbers after padding
+#' using [chi_check()]. Defaults to `TRUE`. If `FALSE`, values that do not
+#' consist of exactly nine numeric digits are returned unchanged.
+#'
+#' @return A character vector of the same length as the input, with
+#' nine-digit CHI numbers padded and, if validation is enabled, invalid
+#' CHI numbers replaced with `NA`.
 #'
 #' @examples
 #' chi_pad(c("101011237", "101201234"))
+#'
+#' # Invalid CHI numbers are replaced with NA by default
+#' chi_pad(c("101011237", "123456789"))
+#'
+#' # Pad CHI numbers without validating them
+#' chi_pad(c("101011237", "123456789"), chi_check = FALSE)
 #' @export
 chi_pad <- function(
   chi_number,
