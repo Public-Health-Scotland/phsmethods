@@ -147,12 +147,9 @@ dob_from_chi <- function(
 
   na_count <- sum(is.na(chi_number))
 
-  if (cpp20_available()){
-
+  if (cpp20_available()) {
     guess_dob <- cpp_dob_from_chi(chi_number, lubridate::as_date(min_date), lubridate::as_date(max_date))
-
   } else {
-
     # Parse the digits of the chi number as a date
     date_from_chi <- substr(chi_number, 1, 6)
 
@@ -186,7 +183,6 @@ dob_from_chi <- function(
         !(date_2000 >= min_date & date_2000 <= max_date) ~
         date_1900
     ))
-
   }
 
   new_na_count <- sum(is.na(guess_dob)) - na_count

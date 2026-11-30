@@ -65,7 +65,6 @@
 #' @export
 
 chi_check <- function(chi_number, check_mod11 = TRUE, check_mod10 = TRUE) {
-
   if (missing(check_mod10) && missing(check_mod11)) {
     cli::cli_inform(
       c(
@@ -98,7 +97,7 @@ chi_check <- function(chi_number, check_mod11 = TRUE, check_mod10 = TRUE) {
     )
   }
 
-  if (cpp20_available()){
+  if (cpp20_available()) {
     cpp_chi_check(chi_number, check_mod11 = check_mod11, check_mod10 = check_mod10)
   } else {
     r_chi_check(chi_number, check_mod11 = check_mod11, check_mod10 = check_mod10)
@@ -106,7 +105,6 @@ chi_check <- function(chi_number, check_mod11 = TRUE, check_mod10 = TRUE) {
 }
 
 r_chi_check <- function(chi_number, check_mod11 = TRUE, check_mod10 = TRUE) {
-
   # Calculate the number of characters
   nc <- nchar(chi_number)
 
