@@ -55,9 +55,10 @@ test_that("Existing missing values do not produce warnings", {
 })
 
 test_that("CHI validation supports Mod-10 and Mod-11", {
+  # Mod-11 only and Mod-10 only, respectively
   expect_identical(
-    chi_pad(c("101011237", "101201234")),
-    c("0101011237", "0101201234")
+    chi_pad(c("101336489", "101201234")),
+    c("0101336489", "0101201234")
   )
 
   expect_message(
@@ -67,7 +68,7 @@ test_that("CHI validation supports Mod-10 and Mod-11", {
   expect_identical(result, NA_character_)
 
   expect_message(
-    result <- chi_pad("101011235", check_mod11 = FALSE),
+    result <- chi_pad("101336489", check_mod11 = FALSE),
     "1 CHI number"
   )
   expect_identical(result, NA_character_)
