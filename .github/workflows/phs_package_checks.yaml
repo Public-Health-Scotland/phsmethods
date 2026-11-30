@@ -2,7 +2,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
-    types: [opened, reopened, ready_for_review, auto_merge_enabled]
+    types: [opened, reopened, ready_for_review, auto_merge_enabled, synchronize]
   merge_group: 
   workflow_dispatch:
 
