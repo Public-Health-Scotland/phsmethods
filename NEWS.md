@@ -1,5 +1,8 @@
 # phsmethods (development version)
 
+- phsmethods now requires R 4.4 or later and uses the native pipe (`|>`), removing the dependency on {magrittr} (#181).
+
+
 # phsmethods 1.2.0 (2026-07-31)
 
 - `chi_check()` now supports both Mod-11 and Mod-10 (Luhn) check digits, 
