@@ -30,9 +30,9 @@ ORDER BY ?geo_code "
 
 qd <- SPARQL::SPARQL(endpoint, query)
 
-area_lookup <- qd[["results"]] |> 
+area_lookup <- qd[["results"]] |>
   # Extract the code only
-  dplyr::mutate(geo_code = substr(geo_code, 2, 10)) |> 
+  dplyr::mutate(geo_code = substr(geo_code, 2, 10)) |>
   # Drop codes with no area name
   # Storing them isn't necessary as codes without a corresponding area name
   # will generate an NA from match_area regardless of whether the code is
@@ -45,12 +45,12 @@ area_lookup <- qd[["results"]] |>
 # not all of the area names which are parsed incorrectly should even have
 # non-ASCII characters in them
 # This step identifies the problem area names
-area_lookup |> 
+area_lookup |>
   dplyr::filter(!xfun::is_ascii(area_name))
 
 # I did't see an easier solution than googling the codes of the areas with
 # problem names, finding out what the real names are, and manually changing them
-area_lookup <- area_lookup |> 
+area_lookup <- area_lookup |>
   dplyr::mutate(area_name = dplyr::case_when(
     geo_code == "S13002605" ~ "Ste\U00F2rnabhagh a Deas",
     geo_code == "S13002606" ~ "Ste\U00F2rnabhagh a Tuath",
@@ -92,11 +92,11 @@ other_areas <- tibble::tibble(
 # Should the lookup file ever be updated to include any of the additional codes,
 # this will prevent those codes from being duplicated in the final file
 if (any(other_areas$geo_code %in% area_lookup$geo_code)) {
-  other_areas <- other_areas |> 
+  other_areas <- other_areas |>
     dplyr::filter(!geo_code %in% area_lookup$geo_code)
 }
 
-area_lookup <- area_lookup |> 
+area_lookup <- area_lookup |>
   tibble::as_tibble() |>
   dplyr::bind_rows(other_areas)
 
