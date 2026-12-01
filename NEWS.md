@@ -1,5 +1,7 @@
 # phsmethods (development version)
 
+- `qtr()`, `qtr_end()`, `qtr_next()` and `qtr_prev()` have been refactored to reduce code duplication and improve performance (#168).
+
 # phsmethods 1.2.0 (2026-07-31)
 
 - `chi_check()` now supports both Mod-11 and Mod-10 (Luhn) check digits, 

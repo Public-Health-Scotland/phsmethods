@@ -74,3 +74,48 @@ test_that("Errors if the input date is not in date format", {
     format = "long"
   ))
 })
+
+test_that("Quarter functions preserve missing dates", {
+  dates <- as.Date(c("2018-03-25", NA))
+
+  expect_identical(
+    qtr(dates),
+    c("January to March 2018", NA_character_)
+  )
+
+  expect_identical(
+    qtr_end(dates),
+    c("March 2018", NA_character_)
+  )
+
+  expect_identical(
+    qtr_next(dates),
+    c("April to June 2018", NA_character_)
+  )
+
+  expect_identical(
+    qtr_prev(dates),
+    c("October to December 2017", NA_character_)
+  )
+})
+
+test_that("Quarter functions handle empty date vectors", {
+  dates <- as.Date(character())
+
+  expect_identical(qtr(dates), character())
+  expect_identical(qtr_end(dates), character())
+  expect_identical(qtr_next(dates), character())
+  expect_identical(qtr_prev(dates), character())
+})
+
+test_that("Quarter functions accept POSIXct inputs", {
+  dates <- as.POSIXct(
+    c("2018-03-31 23:59:59", "2018-04-01 00:00:00", NA),
+    tz = "Europe/London"
+  )
+
+  expect_identical(
+    qtr(dates, format = "short"),
+    c("Jan-Mar 2018", "Apr-Jun 2018", NA_character_)
+  )
+})
