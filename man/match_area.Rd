@@ -2,7 +2,7 @@
 % Please edit documentation in R/match_area.R
 \name{match_area}
 \alias{match_area}
-\title{Translate geography codes into area names}
+\title{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#soft-deprecated}{\figure{lifecycle-soft-deprecated.svg}{options: alt='[Soft-deprecated]'}}}{\strong{[Soft-deprecated]}} Translate geography codes into area names}
 \usage{
 match_area(x)
 }
@@ -16,9 +16,11 @@ Any input value without a corresponding value in the
 \code{\link[=area_lookup]{area_lookup()}} dataset will return an NA output value.
 }
 \description{
-\code{match_area} takes a geography code or vector of geography
-codes. It matches the input to the corresponding value in the
-\code{\link[=area_lookup]{area_lookup()}} dataset and returns the corresponding area name.
+\code{match_area()} is soft-deprecated because the underlying
+area lookup data is out of date and will not be updated.
+
+The function matches geography codes to their corresponding area names
+using the \code{\link[=area_lookup]{area_lookup()}} dataset.
 }
 \details{
 \code{match_area} relies predominantly on the standard 9 digit
@@ -30,8 +32,9 @@ geography codes. The only exceptions are:
 \item RA2704: Unknown Residency
 }
 
-\code{match_area} caters for both current and previous versions of geography
-codes (e.g 2014 and 2019 Health Boards).
+The underlying lookup includes historical versions of geography codes
+(e.g. 2014 and 2019 Health Boards) but may not reflect subsequent
+boundary or coding changes.
 
 It can account for geography codes pertaining to Health Boards, Council
 Areas, Health and Social Care Partnerships, Intermediate Zones, Data Zones
