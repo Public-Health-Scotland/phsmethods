@@ -18,7 +18,7 @@ sex_from_chi(
 \item{chi_number}{a CHI number or a vector of CHI numbers with \code{character} class.}
 
 \item{male_value, female_value}{optionally supply custom values for Male and
-Female. Note that that these must be of the same class.}
+Female. Note that these must be of the same class.}
 
 \item{as_factor}{logical, optionally return as a factor with labels \code{'Male'}
 and \code{'Female'}. Note that this will override any custom values supplied with
@@ -26,7 +26,7 @@ and \code{'Female'}. Note that this will override any custom values supplied wit
 
 \item{chi_check}{logical, optionally skip checking the CHI for validity which
 will be faster but should only be used if you have previously checked the
-CHI(s).}
+CHI(s). The default (TRUE) will check the CHI numbers.}
 
 \item{check_mod11, check_mod10}{Logical values (TRUE or FALSE, default is \code{TRUE}). By default, a CHI that passes either the modulo 10 or the modulo 11 check will be considered valid. Historically, CHIs only used modulo 11 for their check digit; however, starting in August 2026, some CHIs will only pass if they meet the modulo 10 criteria.
 Implementation of Mod 10 CHI numbers is scheduled for August 2026.
@@ -51,11 +51,11 @@ each patient on the index.
 The ninth digit of a CHI number identifies a patient's sex: odd for men,
 even for women.
 
-The default behaviour for \code{sex_from_chi} is to first check the CHI number is
-valid using \code{check_chi} and then to return 1 for male and 2 for female.
+The default behaviour for \code{sex_from_chi()} is to first check the CHI number
+is valid using \code{\link[=chi_check]{chi_check()}} and then to return 1 for male and 2 for female.
 
 There are options to return custom values e.g. \code{'M'} and \code{'F'} or to return
-a factor which will have labels \code{'Male'} and \verb{'Female')}
+a factor which will have labels \code{'Male'} and \code{'Female'}.
 }
 \examples{
 sex_from_chi("0101011237")
