@@ -11,6 +11,19 @@ namespace phsmethods {
 
 namespace impl {
 
+bool is_digit(const char c) noexcept {
+  return !(c < '0' || c > '9'); 
+}
+
+bool all_valid_digits(std::string_view s) noexcept {
+  for (const char c : s) {
+    if (!is_digit(c)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 // Extract number from double digit string
 int parse_double_digit(std::string_view s) noexcept {
   return (s[0] - '0') * 10 + (s[1] - '0');

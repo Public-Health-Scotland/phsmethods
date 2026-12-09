@@ -14,23 +14,11 @@ namespace impl {
 cppally::r_date parse_date(std::string_view s, int cutoff_2000);
 bool valid_date(std::string_view s);
 bool valid_checksum(std::string_view s, bool check_mod11, bool check_mod10) noexcept;
-
-inline bool is_digit(const char c) noexcept {
-  return !(c < '0' || c > '9');
-}
-
-inline bool all_valid_digits(std::string_view s) noexcept {
-  for (const char c : s) {
-    if (!is_digit(c)){
-      return false;
-    }
-  }
-  return true;
-}
-
-}
-
+bool is_digit(const char c) noexcept;
+bool all_valid_digits(std::string_view s) noexcept;
 cppally::r_str chi_check(cppally::r_str_view x, bool check_mod11, bool check_mod10);
+
+}
 
 }
 
