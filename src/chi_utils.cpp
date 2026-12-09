@@ -32,6 +32,7 @@ bool valid_date(std::string_view s) {
   return !is_na(d);
 }
 
+// Assumes `chi.size() == 10`
 std::array<int, 10> chi_to_integers(std::string_view chi) noexcept {
   std::array<int, 10> out;
   for (int i = 0; i < 10; ++i) {
@@ -41,6 +42,8 @@ std::array<int, 10> chi_to_integers(std::string_view chi) noexcept {
   return out;
 }
 
+// Mod 11: valid if weighted sum of the first nine digits + check digit is divisible by 11 
+// weights are (10, 9, 8, ..., 2)
 bool valid_checksum_mod11(std::array<int, 10> digits) noexcept {
   int tenth_digit = digits[9];
   int sum = 0;
@@ -52,6 +55,9 @@ bool valid_checksum_mod11(std::array<int, 10> digits) noexcept {
   return (sum + tenth_digit) % 11 == 0;
 }
 
+// Mod 10 (Luhn): double the 1st, 3rd, ..., 9th digits
+// if doubled digit > 9, subtract 9
+// checksum is valid if sum of digits (including doubled) + check digit is divisible by 10
 bool valid_checksum_mod10(std::array<int, 10> digits) noexcept {
   int tenth_digit = digits[9];
   int sum = 0;
@@ -68,19 +74,18 @@ bool valid_checksum_mod10(std::array<int, 10> digits) noexcept {
   return (sum + tenth_digit) % 10 == 0;
 }
 
+// Assumes `chi.size() == 10` and all characters are valid digits
 bool valid_checksum(std::string_view chi, bool check_mod11, bool check_mod10) noexcept {
 
   std::array<int, 10> digits = chi_to_integers(chi);
 
   bool passed = false;
 
-  // Mod 11: weighted sum of the first nine digits (weights 10, 9, ..., 2)
   if (check_mod11) {
     passed = valid_checksum_mod11(digits);
   }
 
-  // Mod 10 (Luhn): double the 1st, 3rd, ..., 9th digits, casting out nines
-  if (!passed && check_mod10) {
+  if (check_mod10 && !passed) {
     passed = valid_checksum_mod10(digits);
   }
 
