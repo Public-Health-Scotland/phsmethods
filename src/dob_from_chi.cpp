@@ -55,7 +55,7 @@ r_vector<r_date> cpp_dob_from_chi(
     const r_vector<r_date>& min_date,
     const r_vector<r_date>& max_date
 ) {
-  return pmap([](const r_str& chi, const r_date& min, const r_date& max){
+  return pmap([](const r_str& chi, r_date min, r_date max){
 
     if (is_na(chi)){
       return na<r_date>();
