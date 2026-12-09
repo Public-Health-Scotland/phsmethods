@@ -19,7 +19,7 @@ int parse_double_digit(std::string_view s) noexcept {
 // Valid DDMMYY?
 // The C++ library chrono is used for thorough validation of dates
 // r_date(year, month, day) evaluates to NA on impossible dates
-r_date parse_date(std::string_view s, int cutoff_2000 = 68) noexcept {
+r_date parse_date(std::string_view s, int cutoff_2000 = 68) {
   int day   = parse_double_digit(s.substr(0, 2));
   int month = parse_double_digit(s.substr(2, 2));
   int yy    = parse_double_digit(s.substr(4, 2));
@@ -27,7 +27,7 @@ r_date parse_date(std::string_view s, int cutoff_2000 = 68) noexcept {
   return r_date(year, month, day);
 }
 
-bool valid_date(std::string_view s) noexcept {
+bool valid_date(std::string_view s) {
   r_date d = parse_date(s);
   return !is_na(d);
 }

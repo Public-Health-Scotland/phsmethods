@@ -11,8 +11,8 @@ namespace phsmethods {
 
 namespace impl {
 
-cppally::r_date parse_date(std::string_view s, int cutoff_2000) noexcept;
-bool valid_date(std::string_view s) noexcept;
+cppally::r_date parse_date(std::string_view s, int cutoff_2000);
+bool valid_date(std::string_view s);
 bool valid_checksum(std::string_view s, bool check_mod11, bool check_mod10) noexcept;
 
 inline bool is_digit(const char c) noexcept {
