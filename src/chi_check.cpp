@@ -52,7 +52,7 @@ r_str chi_check(r_str_view x, bool check_mod11, bool check_mod10) {
 
 [[cppally::register]]
 r_vector<r_str> cpp_chi_check(const r_vector<r_str>& x, bool check_mod11, bool check_mod10) {
-  return pmap([check_mod11, check_mod10](const r_str& chi){
+  return pmap([check_mod11, check_mod10](r_str_view chi){
     return phsmethods::chi_check(chi, check_mod11, check_mod10);
   }, x);
 }
