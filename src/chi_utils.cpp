@@ -76,12 +76,12 @@ bool valid_checksum(std::string_view chi, bool check_mod11, bool check_mod10) no
 
   // Mod 11: weighted sum of the first nine digits (weights 10, 9, ..., 2)
   if (check_mod11) {
-    passed = passed || valid_checksum_mod11(digits);
+    passed = valid_checksum_mod11(digits);
   }
 
   // Mod 10 (Luhn): double the 1st, 3rd, ..., 9th digits, casting out nines
   if (!passed && check_mod10) {
-    passed = passed || valid_checksum_mod10(digits);
+    passed = valid_checksum_mod10(digits);
   }
 
   return passed;
