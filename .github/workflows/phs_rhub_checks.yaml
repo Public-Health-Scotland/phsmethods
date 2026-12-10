@@ -1,0 +1,9 @@
+name: R-hub checks
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rhub:
+    uses: Public-Health-Scotland/actions/.github/workflows/phs_rhub_checks.yaml@main
+    secrets: inherit
