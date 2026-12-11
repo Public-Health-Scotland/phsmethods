@@ -5,5 +5,4 @@ on:
 
 jobs:
   rhub:
-    uses: Public-Health-Scotland/actions/.github/workflows/phs_rhub_checks.yaml@main
-    secrets: inherit
+    uses: Public-Health-Scotland/actions/.github/workflows/phs_rhub_checks.yaml@rhub-checks
