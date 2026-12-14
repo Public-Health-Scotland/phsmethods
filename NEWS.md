@@ -1,5 +1,9 @@
 # phsmethods (development version)
 
+- `chi_check()` and `dob_from_chi()` have been re-written in C++ for speed.
+The C++ code is called when C++20 is available, otherwise fallback R code is called. 
+The results and behaviour of these functions remain unchanged in any case.
+
 # phsmethods 1.2.0 (2026-07-31)
 
 - `chi_check()` now supports both Mod-11 and Mod-10 (Luhn) check digits, 
