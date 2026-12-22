@@ -59,11 +59,18 @@ data <- tibble(
 )
 ```
 
-It looks like one of the CHI numbers '402070763' might have just lost a leading zero, this is a common occurrence if the data has passed through Excel at some point. We can fix this specific issue with `chi_pad()`.
+It looks like one of the CHI numbers, '402070763', might have
+lost a leading zero. This is a common occurrence if the data
+has passed through Excel at some point.
+
+We can fix this using `chi_pad()`. By default, this also
+replaces invalid CHI numbers with `NA`. Here, we disable
+validation so that we can investigate why individual CHI
+numbers are invalid.
 
 ```{r}
 fixed_data <- data %>%
-  mutate(chi = chi_pad(chi))
+  mutate(chi = chi_pad(chi, chi_check = FALSE))
 
 checked_data <- fixed_data %>%
   mutate(valid_chi = chi_check(chi))

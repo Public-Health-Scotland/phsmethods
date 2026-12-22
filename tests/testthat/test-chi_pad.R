@@ -1,21 +1,24 @@
-test_that("9 character input is padded by chi_pad", {
-  expect_equal(chi_pad("123456789"), "0123456789")
-  expect_equal(nchar(chi_pad("123456789")), 10)
+test_that("Nine-digit numeric strings are padded", {
+  expect_equal(
+    chi_pad(
+      c("123456789", "246789532"),
+      chi_check = FALSE
+    ),
+    c("0123456789", "0246789532")
+  )
 })
 
-test_that("< 9 character input not padded by chi_pad", {
-  expect_equal(chi_pad("12345678"), "12345678")
-  expect_equal(nchar(chi_pad("12345678")), 8)
-})
+test_that("Other values are unchanged when validation is disabled", {
+  chi <- c(
+    "12345678",
+    "1234567890",
+    "01234567890",
+    "abcdefghi",
+    "",
+    NA_character_
+  )
 
-test_that("10 character input not padded by chi_pad", {
-  expect_equal(chi_pad("1234567890"), "1234567890")
-  expect_equal(nchar(chi_pad("1234567890")), 10)
-})
-
-test_that("> 10 character input not padded by chi_pad", {
-  expect_equal(chi_pad("01234567890"), "01234567890")
-  expect_equal(nchar(chi_pad("01234567890")), 11)
+  expect_identical(chi_pad(chi, chi_check = FALSE), chi)
 })
 
 test_that("Non-character input fails chi_pad", {
@@ -25,17 +28,52 @@ test_that("Non-character input fails chi_pad", {
   )
 })
 
-test_that("Vector entry works in chi_pad", {
-  expect_equal(
-    chi_pad(c("12345678", NA, "123456789")),
-    c("12345678", NA, "0123456789")
+test_that("Valid CHI numbers are retained after padding", {
+  expect_identical(
+    chi_pad(c("101011237", "0101011237", NA_character_)),
+    c("0101011237", "0101011237", NA_character_)
   )
 })
 
-test_that("chi_pad only pads 9 character strings comprised of numeric digits", {
-  expect_equal(chi_pad("abcdefghi"), "abcdefghi")
-  expect_equal(
-    chi_pad(c("246789532", "jklmnopqr", "123223")),
-    c("0246789532", "jklmnopqr", "123223")
+test_that("Invalid CHI numbers are replaced with NA by default", {
+  expect_message(
+    result <- chi_pad(c("101011237", "123456789", "abc", NA)),
+    "2 CHI numbers"
   )
+
+  expect_identical(
+    result,
+    c("0101011237", NA_character_, NA_character_, NA_character_)
+  )
+})
+
+test_that("Existing missing values do not produce warnings", {
+  expect_identical(
+    expect_silent(chi_pad(NA_character_)),
+    NA_character_
+  )
+})
+
+test_that("CHI validation supports Mod-10 and Mod-11", {
+  # Mod-11 only and Mod-10 only, respectively
+  expect_identical(
+    chi_pad(c("101336489", "101201234")),
+    c("0101336489", "0101201234")
+  )
+
+  expect_message(
+    result <- chi_pad("101201234", check_mod10 = FALSE),
+    "1 CHI number"
+  )
+  expect_identical(result, NA_character_)
+
+  expect_message(
+    result <- chi_pad("101336489", check_mod11 = FALSE),
+    "1 CHI number"
+  )
+  expect_identical(result, NA_character_)
+})
+
+test_that("Empty input returns an empty character vector", {
+  expect_identical(chi_pad(character()), character())
 })
