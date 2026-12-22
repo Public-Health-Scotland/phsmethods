@@ -2,13 +2,13 @@ on:
   push:
     branches: [main, master]
   pull_request:
-    types: [opened, reopened, ready_for_review, auto_merge_enabled, synchronize]
-  merge_group: 
+  merge_group:
   workflow_dispatch:
+  release:
 
 name: phs_package_checks.yaml
 
-permissions: 
+permissions:
   contents: read
   pull-requests: read
   statuses: read
@@ -20,8 +20,9 @@ jobs:
       lint: true
       lint_changed_files_only: true
       lint_error_on_lint: false
+      rhub: true
       
-    permissions: 
+    permissions:
       contents: write
       pull-requests: write
       statuses: write
